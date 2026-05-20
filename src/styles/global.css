@@ -1,1 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Permanent+Marker&display=swap');
 @import "tailwindcss";
+
+marquee {
+  width: 50%;
+  position: fixed;
+  left: 25%;
+  font-family: "Permanent Marker", cursive;
+  font-weight: 800;
+  line-height: 0.9;
+  font-size: 4rem;
+  text-transform: capitalize;
+  color: #c71c1c;
+  align-self: center;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  color: #000;
+}
+
+#root,
+.page-shell {
+  isolation: isolate;
+}
+
+h1 {
+  text-transform: uppercase;
+  font-family: "Inter";
+  font-weight: 900;
+  font-size: clamp(3rem, 10vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: -4%;
+}
+
+a {
+  display: inline-block;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-family: "DM Mono";
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: #000;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 0 2rem 0 2rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.nav-logo {
+  display: flex;
+  filter: invert(1);
+  margin: -5rem 0 0 -10rem;
+}
+
+.nav-logo a {
+  text-transform: uppercase;
+  font-family: "Inter";
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: -2%;
+}
+
+.nav-logo img {
+  display: block;
+  height: 40rem;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4rem;
+  align-content: center;
+  flex-wrap: wrap;
+}
+
+.nav-text {
+  display: block;
+  position: relative;
+  color: #fff;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: #000;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hero-media-image-shell {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-media-image {
+  --hero-image-shift: -50px;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  height: 100%;
+  width: auto;
+  min-width: 42rem;
+  object-fit: cover;
+  object-position: right center;
+  transform: translate3d(0, calc(-50% + var(--hero-image-shift)), 0) scale(1.08);
+  transform-origin: center right;
+  will-change: transform;
+}
+
+.hero .header {  
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  width: min(80%, 72rem);
+  padding-inline: clamp(1rem, 3vw, 1rem);
+  color: #fff;
+}
+
+.hero h1:nth-child(2) {
+  align-self: flex-end;
+}
+.hero h1:nth-child(3) {
+  font-family: "Permanent Marker", cursive;
+  text-transform: capitalize;
+  color: #c71c1c;
+  align-self: center;
+  line-height: 0;
+  transform: translateX(-37px);
+}
+
+#fluid {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: transparent;
+  z-index: 3;
+  mix-blend-mode: difference;
+}
+
+@media (max-width: 1000px) {
+  .nav-links {
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hero h1 {
+    align-self: center !important;
+    text-align: center;
+  }
+
+  .hero-media-image {
+    min-width: 34rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-stage {
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero-media-image {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  .nav-links {
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hero h1 {
+    align-self: center !important;
+    text-align: center;
+  }
+}
